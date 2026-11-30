@@ -422,7 +422,7 @@ db={doc:p=>({set:o=>P(p).set(o),update:o=>P(p).update(o)}),clear:p=>P(p).remove(
 try{me=localStorage.getItem('fq-id')}catch(e){}
 if(!me){me='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem('fq-id',me)}catch(e){}}
 const tm=setTimeout(()=>{if(status==='connecting'){status='offline';render()}},12000);
-P('live').on('value',s=>{clearTimeout(tm);status='live';live=s.val();onLive()},()=>{clearTimeout(tm);status='offline';render()});
+P('game/live').on('value',s=>{clearTimeout(tm);status='live';live=s.val();onLive()},()=>{clearTimeout(tm);status='offline';render()});
 P('players').on('value',s=>{const v=s.val()||{};players=Object.keys(v).map(k=>({id:k,...v[k]}));if(live&&live.gid&&view==='player'&&name&&!v[me]&&joinedGid===live.gid){joinedGid='';join(name)}render()},()=>{});
 })();
 }
