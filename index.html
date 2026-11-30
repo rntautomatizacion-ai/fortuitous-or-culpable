@@ -1,0 +1,430 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B0E3D">
+<title>Fortuitous or Culpable?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%230B0E3D%22/%3E%3Cpath d=%22M12 4 20 19H4z%22 fill=%22%23FF5700%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* VOICE occasion: a classroom game show, loud but on-brand
+IDEA a Kahoot round staged in the Group 3 deck: CUNEF navy stage, teal = fortuitous, orange = culpable, a balance of justice weighing them
+PICTURE the live board: swinging scale in the lobby, ring timer and four shaped tiles, verdict with every option explained, staged podium, class report
+COLOUR deep navy #0B0E3D stage, white ink, tiles berry / teal / gold / orange
+TYPE Archivo 800-900 display + Inter text
+LAYOUT projector: header strip, question, 2x2 tiles, footer action; phone: stacked tiles filling the screen */
+:root{color-scheme:dark;--bg:#0B0E3D;--panel:#151b5c;--line:#2a3175;--ink:#FBF9F6;--mute:#bfc3e6;--or:#FF5700;--te:#0796A3;--go:#FE961F;--be:#AE3C7C;--ok:#1fbf6b;--bad:#e0354b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#141a63 0%,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{min-height:100%;display:flex;flex-direction:column;gap:18px;padding-block:18px 22px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.top b{color:var(--ink)}
+.top .sp{flex:1}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.tag{background:var(--go);color:#1a1200;border-radius:99px;padding:4px 12px;font-weight:700;white-space:nowrap}
+h1{font:900 clamp(40px,6.4vw,88px)/.98 Archivo,sans-serif;letter-spacing:-.025em;margin:0}
+h1 .f{color:var(--te)}h1 .c{color:var(--or)}
+h2{font:800 clamp(22px,3.1vw,44px)/1.12 Archivo,sans-serif;letter-spacing:-.015em;margin:0}
+.lead{font-size:clamp(16px,1.5vw,20px);color:var(--mute);max-width:46ch;margin:12px 0 0}
+.big{background:var(--or);border:0;border-radius:12px;padding:16px 26px;font:800 20px Archivo,sans-serif;box-shadow:0 5px 0 #b33d00}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b33d00}
+.big.alt{background:var(--te);box-shadow:0 5px 0 #05636c}
+.big.wide{width:100%}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--mute)}
+.ghost:hover{color:var(--ink);border-color:var(--mute)}
+.home{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero{display:flex;flex-direction:column;gap:6px}
+#scale{width:100%;max-width:520px;height:auto;max-height:38vh;margin-top:10px}
+.cards{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font:800 22px Archivo,sans-serif;margin:0 0 6px}
+.card p{margin:0 0 14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+input{font:600 18px Inter,sans-serif;width:100%;padding:13px 14px;border-radius:10px;border:2px solid var(--line);background:#0e1347;color:var(--ink);margin-bottom:12px}
+input:focus{outline:none;border-color:var(--te)}
+.qr{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.qr .code{background:#fff;border-radius:12px;padding:10px;flex:none;width:clamp(150px,17vw,220px)}
+.qr .code svg{display:block;width:100%;height:auto}
+.qr p{margin:0;font:800 clamp(18px,2vw,26px)/1.2 Archivo,sans-serif;color:var(--ink)}
+.qr small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+.cnt-big{display:flex;align-items:baseline;gap:10px}
+.cnt-big b{font:900 clamp(48px,7vw,96px)/1 Archivo,sans-serif;color:var(--go)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;max-height:26vh;overflow:auto}
+.chip{background:var(--ink);color:var(--bg);font-weight:700;border-radius:8px;padding:6px 12px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ring{position:relative;width:70px;height:70px;flex:none;margin-left:auto}
+.ring svg{width:100%;height:100%}
+.ring .rb{fill:var(--panel);stroke:var(--line);stroke-width:6}
+.ring .rf{fill:none;stroke:var(--te);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .1s linear,stroke .3s}
+.ring.hot .rf{stroke:var(--or)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:900 28px Archivo,sans-serif}
+.ring.hot span{animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.bar{height:8px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--te),var(--go),var(--or));border-radius:99px}
+.ctx{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border-left:5px solid var(--go);border-radius:10px;padding:14px 16px;font-size:clamp(15px,1.5vw,19px)}
+.ctx svg{flex:none;width:54px;height:34px;color:var(--go)}
+.ctx b{display:block;color:var(--go);font-size:14px}
+.intro{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center;align-items:center}
+.intro .num{font:900 clamp(18px,2vw,24px) Archivo,sans-serif;color:var(--go);letter-spacing:.01em}
+.intro h2{font-size:clamp(28px,4.2vw,60px);max-width:22ch;animation:zoom .6s cubic-bezier(.2,1.4,.4,1) both}
+.intro .ctx{max-width:900px;text-align:left}
+.intro .bar{width:min(520px,80%)}
+@keyframes zoom{from{transform:scale(.7);opacity:0}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;align-content:start}
+.opt{border:0;border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;text-align:left;font:600 clamp(16px,1.6vw,21px)/1.3 Inter,sans-serif;color:#fff;min-height:84px;position:relative;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:filter .5s,transform .5s}
+.enter .opt{animation:tile .45s cubic-bezier(.2,1.3,.4,1) both}
+.enter .opt:nth-child(2){animation-delay:.08s}.enter .opt:nth-child(3){animation-delay:.16s}.enter .opt:nth-child(4){animation-delay:.24s}
+@keyframes tile{from{transform:translateY(24px) scale(.94);opacity:0}}
+.opt .sh{flex:none;width:30px;height:30px;margin-top:1px}
+.opt.c2{color:#1a1200}
+.opt .why{display:block;font:500 clamp(14px,1.2vw,16px)/1.4 Inter,sans-serif;margin-top:8px}
+.opt .cnt{margin-left:auto;font:900 24px Archivo,sans-serif;padding-left:10px}
+.opt .dist{position:absolute;left:0;bottom:0;height:6px;background:rgba(255,255,255,.75);animation:grow 1s .3s both}
+@keyframes grow{from{width:0}}
+.opt.dim{filter:saturate(.35) brightness(.7)}
+.opt.win{outline:4px solid #fff;outline-offset:3px;animation:winp .7s .15s both}
+@keyframes winp{40%{transform:scale(1.035)}}
+.tick{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--bg);border-radius:99px;padding:2px 10px;font:800 13px Inter,sans-serif;margin-bottom:6px}
+.key{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 18px;font-weight:600;font-size:clamp(15px,1.5vw,19px);animation:tile .5s .5s both}
+.key b{color:var(--or)}
+.foot{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.foot .note{margin-right:auto}
+.rows{display:grid;gap:8px;align-content:start}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:10px 14px;position:relative;overflow:hidden;animation:slide .5s both}
+@keyframes slide{from{transform:translateX(-40px);opacity:0}}
+.row .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--te) 32%,transparent);animation:grow .9s .2s both}
+.row>*{position:relative}
+.row .r{font:900 24px Archivo,sans-serif;color:var(--go)}
+.row .nm{font-weight:700;font-size:clamp(16px,1.6vw,22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .st{font-size:13px;color:var(--go);font-weight:700;margin-left:8px}
+.row .mv{font-size:13px;font-weight:700;white-space:nowrap}
+.mv.up{color:#59e39a}.mv.dn{color:#ff8a8a}
+.row .pt{font:800 clamp(18px,1.8vw,26px) Archivo,sans-serif;white-space:nowrap;text-align:right}
+.row .pt small{display:block;font:600 12px Inter,sans-serif;color:var(--mute)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:780px;width:100%;margin:0 auto}
+.pod{text-align:center;animation:rise .8s cubic-bezier(.2,1.3,.4,1) both}
+.pod.p3{animation-delay:.6s}.pod.p2{animation-delay:2s}.pod.p1{animation-delay:4s}
+@keyframes rise{from{transform:translateY(80px);opacity:0}}
+.pod .blk{border-radius:12px 12px 0 0;display:grid;place-items:center;font:900 56px Archivo,sans-serif}
+.pod .nm{font:800 clamp(16px,2.2vw,28px) Archivo,sans-serif;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .pt{color:var(--mute);font-size:14px;margin-bottom:8px}
+.rep{display:grid;gap:12px}
+.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4em;gap:16px;align-items:center}
+.tn{font-weight:700;font-size:clamp(15px,1.4vw,18px)}
+.tn small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.brief{font:700 11px Inter,sans-serif;background:var(--te);color:#fff;border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.tb{height:26px;background:var(--panel);border-radius:6px;overflow:hidden}
+.tb i{display:block;height:100%;border-radius:6px;animation:grow 1.1s both}
+.tp{font:900 24px Archivo,sans-serif;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact b{display:block;font:800 13px Inter,sans-serif;color:var(--go);margin-bottom:4px}
+.pbig{flex:1;display:grid;place-items:center;text-align:center;border-radius:18px;padding:28px 18px}
+.pbig .sh{width:110px;height:110px}
+.pbig h2{margin-top:12px}
+.pbig .pts{font:900 clamp(56px,16vw,96px)/1 Archivo,sans-serif;display:block;animation:zoom .5s both}
+.pbig p{margin:10px auto 0;max-width:40ch;font-size:17px}
+.good{background:var(--ok)}.badb{background:var(--bad)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:10}
+.conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:64px}.ring{width:56px;height:56px}.ring span{font-size:22px}.tr{grid-template-columns:minmax(0,1fr) 3.5em}.tb{grid-column:1/-1;order:3}.row{grid-template-columns:36px minmax(0,1fr) auto}.row .mv{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<div id="app"></div>
+<div id="toast" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>window.FB_CONFIG={apiKey:"AIzaSyAJOUD4sBQlVufahUVMbu6X2hlZTM3bl14",authDomain:"fortuitous-quiz.firebaseapp.com",databaseURL:"https://fortuitous-quiz-default-rtdb.firebaseio.com",projectId:"fortuitous-quiz",storageBucket:"fortuitous-quiz.firebasestorage.app",messagingSenderId:"54476467437",appId:"1:54476467437:web:8c82a5e58a730f64baf0e4"};</script>
+<script>
+{
+const Q=[
+{q:"What is the classification stage actually for?",o:["Ranking creditors' claims as privileged, ordinary or subordinated","Deciding whether the insolvency was caused or worsened by intent or gross negligence, and who answers for it","Deciding whether the company is liquidated or reaches a deal with creditors","Convicting directors of an insolvency crime"],a:1,w:["That's the classification of claims, a different step in the common phase. Same word, different job.","Section six looks back at how the company got here and attaches personal consequences to those responsible.","That's the outcome of the proceeding (convenio or liquidation). Classification is assessed alongside either one.","Insolvency crimes go to the criminal courts. Classification is civil: disqualification, loss of rights, damages, deficit."],k:"Classification judges conduct, not claims."},
+{q:"Nobody manages to prove anything against García Logistics' directors. How is the concurso classified?",o:["Fortuitous","Culpable, because the company became insolvent","Partially culpable","Left open until new evidence appears"],a:0,w:["Fortuitous is the default. Culpable has to be established; if it isn't, the insolvency is treated as bad luck.","Insolvency on its own proves nothing. There is no strict liability for failing.","There are only two outcomes. No middle category exists.","The judge must rule one way or the other when section six closes."],k:"Only two boxes, and <b>fortuitous is the default</b>."},
+{q:"Under the general test, which of these does NOT have to be proven?",o:["That the conduct generated or aggravated the insolvency","Intent (dolo) or gross negligence (culpa grave)","That the conduct came from the debtor, its directors or liquidators, de jure or de facto","That creditors lost more than a minimum amount"],a:3,w:["Required. Causation is the heart of the general test.","Required. Simple mistakes are not enough.","Required. The test is about who acted, including de facto directors and those in office shortly before.","There's no loss threshold. What counts is generating or worsening the insolvency through dolo or gross negligence."],k:"General test = <b>right person + dolo or gross negligence + generated or aggravated the insolvency</b>. The claimant proves all three."},
+{q:"A director takes a reasonable but unlucky decision: a new route that flops and deepens the losses. Culpable under the general test?",o:["Yes, any decision that worsens the insolvency is enough","No. An honest error or slight negligence is not dolo or gross negligence","Yes, but only if the company ends in liquidation","Only if a creditor complains in writing"],a:1,w:["Worsening alone isn't enough; the test also needs dolo or gross negligence.","The test leaves room for ordinary business risk. Culpability starts at intent or gross negligence, not at a bad result.","Liquidation matters for deficit liability, not for whether the conduct is culpable.","Who raises it doesn't change the standard the conduct must meet."],k:"Bad luck or bad judgment ≠ <b>gross negligence</b>."},
+{c:"Fuel prices double and its biggest client goes bust. The directors file on time and the accounts are in order.",q:"How should this concurso be classified?",o:["Culpable: the directors should have foreseen the fuel prices","Culpable: the insolvency got worse over time","Fortuitous","Culpable by presumption, because a major client failed"],a:2,w:["Hindsight isn't gross negligence. External shocks are exactly what fortuitous covers.","The worsening has to come from the directors' dolo or gross negligence, not from the market.","External causes and proper conduct: no general test, no conclusive ground, no presumption applies.","The presumptions are about the debtor's own duties (filing, cooperating, accounts), not a client's fate."],k:"Fortuitous = the cause is outside the directors' <b>dolo or gross negligence</b>."},
+{c:"Months before filing, the directors sell the company's trucks to a director's brother-in-law for far less than they're worth, to keep them away from creditors.",q:"What does the administrator need to prove?",o:["Only that the fraudulent sale happened: it is a conclusive ground","That the sale caused or worsened the insolvency, under the general test","Nothing: it's presumed culpable and the directors must disprove it","Nothing: selling to a relative is lawful, so it's fortuitous"],a:0,w:["Fraudulently removing assets in the two years before is on the conclusive list. Prove the conduct and the classification follows.","The general test is available but unnecessary: a conclusive ground skips the causation proof.","That's how a rebuttable presumption works. Here the directors don't get a chance to rebut.","Selling is lawful; selling below value to hide assets from creditors is the textbook conclusive ground."],k:"Conclusive ground: <b>prove the conduct, case closed</b>."},
+{q:"Once a conclusive ground is proven, can the directors escape by showing their conduct didn't really harm the company?",o:["Yes, every ground can be rebutted","Yes, if the judge finds the harm was small","No. It's iuris et de iure: the conduct makes it culpable, no counter-evidence","Only if a criminal court also convicts them"],a:2,w:["Only the presumptions can be rebutted.","Seriousness is already built into how some grounds are worded. Once one is proven, there's no extra harm check.","\"In any case\": the law irrebuttably links the conduct to a culpable classification.","Classification doesn't depend on any criminal proceeding."],k:"<b>Iuris et de iure</b> = no rebuttal. <b>Iuris tantum</b> = rebuttable."},
+{c:"The directors knew the company couldn't pay its debts but waited 18 months before filing.",q:"Which mechanism applies?",o:["A conclusive ground: automatically culpable","A rebuttable presumption: culpable unless the directors prove otherwise","Nothing. Filing late is a procedural issue, not a classification one","Only the general test, with the administrator proving everything"],a:1,w:["Late filing is not on the conclusive list.","Missing the duty to file within two months of knowing of the insolvency triggers a presumption iuris tantum. The burden flips to the directors.","The duty to file is central to classification: delay is one of the main presumptions.","Possible, but unnecessary: the presumption shifts the burden."],k:"Presumption = <b>the burden of proof flips</b> to the directors."},
+{q:"How can García's directors defeat that presumption?",o:["Show they didn't know about the duty to file","Pay a fine to the court","They can't: presumptions are final","Prove the delay didn't generate or aggravate the insolvency, or wasn't due to dolo or gross negligence"],a:3,w:["Ignorance of the law is no defence, and they knew the company couldn't pay.","There's no fine-for-classification swap. A presumption is rebutted with evidence, not money.","That would make it conclusive. Presumptions are iuris tantum: open to proof to the contrary.","That's what \"unless proven otherwise\" means, for example evidence that the deficit didn't grow during those months."],k:"Rebuttable = <b>open to proof to the contrary</b>, and the directors carry that burden."},
+{c:"Ignoring repeated warnings from their accountant, the directors take out new loans to keep the trucks running. Debts pile up.",q:"Which route fits best?",o:["A conclusive ground","A rebuttable presumption","The general test: prove gross negligence and that it aggravated the insolvency","None: borrowing is a normal business decision, so it's fortuitous"],a:2,w:["Taking on loans isn't on the conclusive list.","Not a presumption either. Those cover filing, cooperation and accounts.","It's not listed anywhere, so the claimant proves all three elements. Ignoring explicit warnings is strong evidence of gross negligence.","Borrowing is normal; borrowing against repeated warnings while the hole deepens can be gross negligence."],k:"Not on any list? Then it's <b>the general test</b>."},
+{q:"The concurso is declared culpable. Which consequence can the ruling impose on the people affected?",o:["An automatic prison sentence","Disqualification from managing others' assets or representing anyone, for 2 to 15 years","Cancelling all the company's debts","Covering the whole deficit, in every culpable case"],a:1,w:["Prison belongs to criminal law, never to a classification ruling.","Alongside: loss of any rights as creditors, returning what they obtained wrongly, and damages.","The opposite: classification makes the responsible people answer for damage, it doesn't wipe debts.","Deficit liability arises only in liquidation, and only as far as their conduct generated or aggravated the insolvency."],k:"Culpable = <b>personal consequences</b> for those responsible."},
+{c:"The brother-in-law knew exactly why he was getting the trucks so cheap.",q:"Can the ruling reach him?",o:["No, only directors can be affected","Yes, he becomes a de facto director","Only if he was also a creditor","Yes, as an accomplice: he can lose any claim against the company and have to return the trucks or their value"],a:3,w:["The ruling also names accomplices: people who cooperated with dolo or gross negligence.","Buying assets doesn't make someone a director. He is reached as an accomplice.","Being a creditor isn't required. Losing creditor rights is just one consequence if he is.","Accomplices can lose creditor rights, return assets and pay damages."],k:"The ruling names <b>the affected persons and their accomplices</b>."},
+{c:"The administrator also wants the trucks back in the estate, not just a culpable ruling.",q:"Which other tool from the proceeding fits best?",o:["Directors' liability for later debts under the Companies Act (art. 367 LSC)","Asking the restructuring expert to cancel the sale","Clawback: rescinding acts detrimental to the estate done in the 2 years before filing","Ranking the brother-in-law's claims as privileged"],a:2,w:["That rule (Lesson XI) is about directors who ignore a dissolution cause. It doesn't bring assets back.","The restructuring expert belongs to pre-insolvency, facilitates and reports, and has no power to undo sales.","Clawback rebuilds the active estate. A below-value sale to a related person fits its presumptions of prejudice.","Claim ranking decides the order of payment, not whether assets return. A related person's claims tend to go down the ranking, not up."],k:"Classification punishes conduct; <b>clawback recovers the assets</b>. They can run side by side."}
+];
+const TOP=["Purpose of classification","Fortuitous vs culpable","The general test","Conclusive grounds vs presumptions","Consequences & remedies"];
+[0,1,2,2,1,3,3,3,3,2,4,4,4].forEach((t,i)=>Q[i].t=t);
+const N=Q.length, DUR=i=>Q[i].c?28:22, INTRO=4000;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SH=['<path d="M12 3 22.5 21h-21z"/>','<path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/>','<circle cx="12" cy="12" r="10.5"/>','<rect x="2" y="2" width="20" height="20" rx="2"/>'];
+const shape=i=>`<svg class="sh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SH[i]}</svg>`;
+const COL=['var(--be)','var(--te)','var(--go)','var(--or)'];
+const TRUCK='<svg viewBox="0 0 54 34" fill="currentColor" aria-hidden="true"><rect x="1" y="4" width="32" height="20" rx="2"/><path d="M35 10h9l7 8v6H35z"/><rect x="38" y="12" width="7" height="5" fill="#151b5c"/><circle cx="11" cy="28" r="5"/><circle cx="43" cy="28" r="5"/><circle cx="11" cy="28" r="2" fill="#151b5c"/><circle cx="43" cy="28" r="2" fill="#151b5c"/></svg>';
+const PAN=(col,label,icon)=>`<line x1="0" y1="0" x2="-62" y2="92" stroke="var(--mute)" stroke-width="2"/><line x1="0" y1="0" x2="62" y2="92" stroke="var(--mute)" stroke-width="2"/>${icon}<path d="M-74 92h148q-10 40-74 40t-74-40z" fill="${col}"/><text y="168" text-anchor="middle" fill="${col}" style="font:800 24px Archivo,sans-serif">${label}</text>`;
+const SCALE=`<svg id="scale" viewBox="0 0 460 300" aria-hidden="true"><path d="M158 292h144l-18-22H176z" fill="var(--line)"/><rect x="222" y="70" width="16" height="204" rx="5" fill="var(--line)"/>
+<g id="beam"><rect x="70" y="57" width="320" height="10" rx="5" fill="var(--ink)"/></g><circle cx="230" cy="62" r="13" fill="var(--go)"/>
+<g id="panL">${PAN('var(--te)','Fortuitous','<path d="M-6 30h16l-9 22h14l-24 36 6-26h-13z" fill="var(--te)"/>')}</g>
+<g id="panR">${PAN('var(--or)','Culpable','<g fill="var(--or)" stroke="#0B0E3D" stroke-width="2"><ellipse cx="0" cy="84" rx="22" ry="7"/><ellipse cx="0" cy="74" rx="22" ry="7"/><ellipse cx="0" cy="64" rx="22" ry="7"/><ellipse cx="0" cy="54" rx="22" ry="7"/></g>')}</g></svg>`;
+const JOIN_URL=location.origin+location.pathname+'#join';const JOINMODE=location.hash==='#join';
+function qrSvg(){try{const q=qrcode(0,'M');q.addData(JOIN_URL);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<p style="color:#0B0E3D;font-size:14px;margin:0">QR unavailable: use the link</p>'}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+
+/* ---------- sound: original chiptune, synthesised live ---------- */
+const A={c:null,m:null,on:true,mode:null,next:0,step:0,nz:null};
+function ainit(){
+if(A.c){if(A.c.state==='suspended')A.c.resume().catch(()=>{});return}
+try{const c=new(window.AudioContext||window.webkitAudioContext)();A.c=c;A.m=c.createGain();A.m.gain.value=A.on?.5:0;A.m.connect(c.destination);
+const b=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;A.nz=b}catch(e){A.c=null}
+}
+const mf=m=>440*2**((m-69)/12);
+function tn(f,t,d,type,v){const c=A.c,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(A.m);o.start(t);o.stop(t+d+.03)}
+function nz(t,d,v,hp){const c=A.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=A.nz;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(A.m);s.start(t);s.stop(t+d+.03)}
+function kick(t,v){const c=A.c,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(A.m);o.start(t);o.stop(t+.24)}
+const LOBBY={bpm:116,f(s,t){const b=Math.floor(s/16)%4,i=s%16,ch=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]][b],r=[45,41,48,43][b],mel=[76,0,74,0,72,0,74,76,0,79,0,76,74,0,72,0];
+if(i%4===0)kick(t,.32);if(i%4===2)nz(t,.04,.05,7000);if(i===4||i===12)nz(t,.12,.08,1800);
+if(i%2===0)tn(mf(r+(i%4===2?12:0)),t,.2,'triangle',.26);
+tn(mf(ch[i%3]+12+(i>=8?12:0)),t,.1,'square',.03);
+if(b%2===1&&mel[i])tn(mf(mel[i]),t,.22,'triangle',.08)}};
+const QUEST={bpm:148,f(s,t){const i=s%16,b=Math.floor(s/16)%2,seq=[64,67,71,67,64,67,72,67,64,67,71,67,63,66,71,66];
+if(i%4===0)kick(t,.42);nz(t,.03,i%2?.018:.035,8000);
+if(i%2===0)tn(mf(b?41:40),t,.14,'sawtooth',.06);
+tn(mf(seq[i]+(b?1:0)),t,.08,'square',.035)}};
+setInterval(()=>{const c=A.c;if(!c||!A.mode)return;const sp=60/A.mode.bpm/4;if(A.next<c.currentTime)A.next=c.currentTime+.05;while(A.next<c.currentTime+.15){A.mode.f(A.step,A.next);A.next+=sp;A.step++}},30);
+function music(p){if(A.mode===p)return;A.mode=p;A.step=0;if(A.c)A.next=A.c.currentTime+.08}
+const T=()=>A.c&&A.c.state==='running'?A.c.currentTime+.02:null;
+const sfx={
+pop(){const t=T();if(t==null)return;tn(mf(84),t,.08,'triangle',.12);tn(mf(91),t+.06,.12,'triangle',.1)},
+blip(){const t=T();if(t==null)return;tn(mf(86),t,.06,'sine',.08)},
+tick(n){const t=T();if(t==null)return;tn(n<=1?1320:990,t,.07,'square',.07)},
+intro(){const t=T();if(t==null)return;nz(t,.7,.1,400);for(let k=0;k<3;k++)tn(mf(72),t+.8+k,.15,'square',.08);tn(mf(84),t+3.8,.4,'square',.1)},
+reveal(){const t=T();if(t==null)return;nz(t,.5,.14,300);kick(t,.6);[60,64,67,72].forEach((m,k)=>tn(mf(m),t+.08+k*.07,.25,'square',.07));[72,76,79].forEach(m=>tn(mf(m),t+.4,.9,'triangle',.11))},
+podium(){const t=T();if(t==null)return;let x=t;while(x<t+3.9){const p=(x-t)/3.9;nz(x,.08,.05+.09*p,1500);x+=.13-.09*p}
+[t+.6,t+2].forEach(y=>[67,72].forEach((m,k)=>tn(mf(m),y+k*.08,.3,'square',.07)));
+kick(t+4,.7);[67,72,76,79,84].forEach((m,k)=>tn(mf(m),t+4+k*.09,.4,'square',.08));[72,76,79,84].forEach(m=>{tn(mf(m),t+4.5,1.8,'triangle',.1);tn(mf(m-12),t+4.5,1.8,'square',.03)})}
+};
+function setSound(on){A.on=on;if(on)ainit();if(A.m)A.m.gain.value=on?.5:0;const b=document.getElementById('snd');if(b)b.textContent=on?'Sound on':'Sound off'}
+
+/* ---------- game state ---------- */
+let db=null,me=null,live=null,players=[],view='home',name='',draft='',joinedGid='',pick=null,shownAt=0,introUntil=0,seenQ='',revealing='',status='connecting',endTab='podium',lastKey='',wasIntro=null,lastTick=-1,lastAns=0;
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3000)}
+const cur=()=>live?players.filter(p=>p.gid===live.gid):[];
+const answered=i=>cur().filter(p=>p.ans&&p.ans[i]).length;
+const inIntro=()=>!!live&&live.phase==='question'&&performance.now()<introUntil;
+const upto=()=>!live||live.phase==='lobby'?-1:live.phase==='question'?live.q-1:live.q;
+function scores(u=upto()){
+return cur().map(p=>{let s=0,st=0,last=0;for(let i=0;i<=u;i++){const a=p.ans&&p.ans[i],d=DUR(i)*1000;if(a&&a.c===Q[i].a&&a.ms<=d+1500){st++;last=Math.round(500+500*Math.max(0,1-a.ms/d))+Math.min(st-1,3)*100;s+=last}else{st=0;last=0}}return{id:p.id,name:p.name,s,last,st}}).sort((a,b)=>b.s-a.s);
+}
+async function setLive(o){
+if(!db){live=o;onLive();return}
+try{await db.doc('game/live').set(o)}catch(e){toast('Could not update the game ('+(e.code||'error')+')')}
+}
+const host={
+new(){view='host';endTab='podium';if(db)db.clear('players');setLive({gid:Date.now().toString(36),phase:'lobby',q:0,hostId:me||'local'})},
+start(){setLive({...live,phase:'question',q:0})},
+reveal(){if(live.phase==='question')setLive({...live,phase:'reveal'})},
+board(){setLive({...live,phase:'board'})},
+next(){live.q+1<N?setLive({...live,phase:'question',q:live.q+1}):setLive({...live,phase:'end'})}
+};
+function primary(){
+if(!live)return;const p=live.phase;
+if(p==='lobby')host.start();else if(p==='question'){if(!inIntro())host.reveal()}
+else if(p==='reveal')(cur().length?host.board():host.next());else if(p==='board')host.next();
+else if(p==='end'){if(endTab==='podium'){endTab='report';render()}else host.new()}
+}
+function onLive(){
+if(live&&live.phase==='question'){const k=live.gid+':'+live.q;if(k!==seenQ){seenQ=k;shownAt=performance.now();introUntil=shownAt+INTRO;pick=null;lastTick=-1;lastAns=0}}
+if(view==='player'&&live&&name&&joinedGid!==live.gid)join(name);
+render();
+}
+async function join(n){
+n=n.trim().slice(0,18);if(!n)return toast('Type a nickname first');
+if(!db||!me)return toast('Not connected yet, try again in a second');
+if(!live)return toast('Wait for the presenter to open the game');
+name=n;try{localStorage.setItem('fq-name',n)}catch(e){}
+try{await db.doc('players/'+me).set({gid:live.gid,name:n,ans:{}});joinedGid=live.gid;view='player';render()}
+catch(e){toast('Could not join, try again')}
+}
+const mine=()=>players.find(p=>p.id===me&&live&&p.gid===live.gid);
+async function answer(i){
+if(pick!==null||!live||live.phase!=='question'||inIntro()||mine()?.ans?.[live.q])return;
+pick=i;const ms=Math.round(performance.now()-introUntil);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}render();
+try{await db.doc('players/'+me).update({['ans/'+live.q]:{c:i,ms}})}catch(e){pick=null;toast('Answer not saved, tap again');render()}
+}
+
+/* ---------- frame loop: timer, ticks, auto-reveal, scale ---------- */
+setInterval(()=>{
+if(!live||live.phase!=='question'){wasIntro=null;return}
+const intro=inIntro();if(intro!==wasIntro){wasIntro=intro;render()}
+const now=performance.now(),d=DUR(live.q),left=intro?d:Math.max(0,d-(now-introUntil)/1000);
+const ib=document.getElementById('ibar');if(ib)ib.style.width=Math.max(0,(introUntil-now)/INTRO*100)+'%';
+const r=document.getElementById('ring'),c=document.getElementById('clock'),b=document.getElementById('bar');
+if(r){r.setAttribute('stroke-dashoffset',100*(1-left/d));r.parentNode.parentNode.classList.toggle('hot',left<=5)}
+if(c)c.textContent=Math.ceil(left);if(b)b.style.width=left/d*100+'%';
+if(view!=='host'||intro)return;
+const s=Math.ceil(left);if(left<=5&&left>0&&s!==lastTick){lastTick=s;sfx.tick(s)}
+const n=cur().length,k=live.gid+':'+live.q;
+if(revealing!==k&&(left<=0||(n>0&&answered(live.q)>=n))){revealing=k;setTimeout(host.reveal,left<=0?0:600)}
+},100);
+(function swing(t){const g=document.getElementById('beam');if(g&&!RM){const a=7*Math.sin(t/1100),rd=a*Math.PI/180,cx=230,cy=62,L=150;
+g.setAttribute('transform',`rotate(${a} ${cx} ${cy})`);
+document.getElementById('panL').setAttribute('transform',`translate(${cx-L*Math.cos(rd)} ${cy-L*Math.sin(rd)})`);
+document.getElementById('panR').setAttribute('transform',`translate(${cx+L*Math.cos(rd)} ${cy+L*Math.sin(rd)})`)}
+else if(g){document.getElementById('panL').setAttribute('transform','translate(80 62)');document.getElementById('panR').setAttribute('transform','translate(380 62)')}
+requestAnimationFrame(swing)})(0);
+function confetti(){
+if(RM)return;const cv=document.createElement('canvas');cv.className='conf';document.body.appendChild(cv);const x=cv.getContext('2d'),dp=devicePixelRatio||1,W=cv.width=innerWidth*dp,H=cv.height=innerHeight*dp;
+const cols=['#FF5700','#0796A3','#FE961F','#AE3C7C','#FBF9F6'],P=Array.from({length:200},()=>({x:W/2+(Math.random()-.5)*W*.4,y:H*.6,vx:(Math.random()-.5)*W*.02,vy:-Math.random()*H*.03-H*.01,r:(Math.random()*6+5)*dp,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+const t0=performance.now();(function f(){const e=performance.now()-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0008;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});e<5500?requestAnimationFrame(f):cv.remove()})();
+}
+
+/* ---------- views ---------- */
+const sndBtn=()=>`<button class="ghost" id="snd" data-a="snd">${A.on&&A.c?'Sound on':A.on?'Sound on':'Sound off'}</button><button class="ghost" data-a="fs">Full screen</button>`;
+const top=(right='')=>`<div class="top"><b>Group 3</b><span>Classification of insolvency proceedings</span><span class="sp"></span>${right}</div>`;
+function vHome(){
+const running=live&&live.phase!=='end'&&live.phase!=='lobby';
+return top(`<span class="pill">${status==='live'?'Live':status==='connecting'?'Connecting…':'Offline'}</span>`)+`<div class="home">
+<div class="hero"><h1><span class="f">Fortuitous</span><br>or <span class="c">culpable?</span></h1>
+<p class="lead">${N} questions covering the whole brief. Right and fast scores most, streaks add a bonus, and every answer gets explained.</p>${SCALE}</div>
+<div class="cards">
+${JOINMODE?'':`<div class="card"><h3>Present the quiz</h3><p>For the projector: lobby with QR code, music, questions and the final podium.</p>
+<button class="big wide" data-a="host">${live&&live.hostId===me&&running?'Resume hosting':'Open the lobby'}</button></div>`}
+<div class="card"><h3>Join the game</h3>${status==='live'?`<p>${running?'A game is running. Jump in now.':live?'The lobby is open.':'Waiting for the presenter to open the lobby.'}</p>
+<form id="jf"><input id="nick" maxlength="18" placeholder="Your nickname" autocomplete="off" value="${esc(draft||name)}"><button class="big alt wide" type="submit">Join</button></form>`:
+`<p>${status==='connecting'?'Connecting to the game…':'Can\'t reach the game right now. Check your internet connection and reload.'}</p>`}</div>
+</div></div>`;
+}
+function vLobby(){
+const ps=cur();
+return top(sndBtn()+`<button class="ghost" data-a="home">Exit</button>`)+`<div class="home">
+<div class="hero"><h1><span class="f">Fortuitous</span><br>or <span class="c">culpable?</span></h1>${SCALE}</div>
+<div class="card">${db?`<div class="qr"><div class="code">${qrSvg()}</div><div><p>Scan to join</p><small>${JOIN_URL.replace('https://','')}</small></div></div>
+<div class="cnt-big"><b id="pc">${ps.length}</b><span class="note" id="pl">${ps.length===1?'player':'players'} in</span></div>
+<div class="chips" id="chips">${ps.map(p=>`<span class="chip" data-id="${esc(p.id)}">${esc(p.name)}</span>`).join('')}<span class="note" id="empty" ${ps.length?'hidden':''}>Names pop up here as people join.</span></div>`:
+`<h3>Classroom mode</h3><p>Live play isn't available here: the class shouts the answers and you reveal them.</p>`}
+<button class="big wide" data-a="start">Start the quiz</button></div></div>`;
+}
+const ctxBox=x=>x.c?`<div class="ctx">${TRUCK}<div><b>García Logistics SL</b>${esc(x.c)}</div></div>`:'';
+function vHostQ(){
+const i=live.q,x=Q[i],n=cur().length;
+if(inIntro())return top(sndBtn())+`<div class="intro"><span class="num">Question ${i+1} of ${N}</span><span class="tag">${TOP[x.t]}</span>${ctxBox(x)}<h2>${esc(x.q)}</h2><div class="bar"><i id="ibar" style="width:100%"></i></div></div>`;
+return top(sndBtn())+`<div class="qhead"><span class="pill">Question ${i+1} of ${N}</span><span class="tag">${TOP[x.t]}</span>${n?`<span class="pill" id="ans">${answered(i)} / ${n} answered</span>`:''}
+<div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" class="rb"/><circle id="ring" cx="32" cy="32" r="28" class="rf" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" transform="rotate(-90 32 32)"/></svg><span id="clock">${DUR(i)}</span></div></div>
+${ctxBox(x)}<h2>${esc(x.q)}</h2>
+<div class="opts enter">${x.o.map((o,j)=>`<div class="opt ${j===2?'c2':''}" style="background:${COL[j]}">${shape(j)}<span>${esc(o)}</span></div>`).join('')}</div>
+<div class="foot"><span class="note">Space = reveal now</span><button class="big" data-a="reveal">Reveal answer</button></div>`;
+}
+const cntOf=i=>{const c=[0,0,0,0];cur().forEach(p=>{const a=p.ans&&p.ans[i];if(a)c[a.c]++});return c};
+function vReveal(){
+const i=live.q,x=Q[i],n=cur().length,cnt=cntOf(i);
+return top(sndBtn())+`<div class="qhead"><span class="pill">Question ${i+1} of ${N}</span><span class="tag">${TOP[x.t]}</span>${n?`<span class="pill">${cnt[x.a]} of ${n} got it</span>`:''}</div>
+<h2>${esc(x.q)}</h2>
+<div class="opts">${x.o.map((o,j)=>`<div class="opt ${j===2?'c2':''} ${j===x.a?'win':'dim'}" style="background:${COL[j]}">${shape(j)}<span>${j===x.a?'<span class="tick">✓ Correct</span><br>':''}${esc(o)}<span class="why">${esc(x.w[j])}</span></span>${n?`<span class="cnt">${cnt[j]}</span><i class="dist" style="width:${cnt[j]/n*100}%"></i>`:''}</div>`).join('')}</div>
+<div class="key">${x.k}</div>
+<div class="foot"><button class="big" data-a="primary">${n?'Leaderboard':(i+1<N?'Next question':'Finish')}</button></div>`;
+}
+function vBoard(){
+const s=scores(),prev={},mx=Math.max(1,...s.map(r=>r.s));scores(live.q-1).forEach((r,k)=>prev[r.id]=k);
+return top(sndBtn())+`<div class="qhead"><h2>Leaderboard</h2><span class="pill" style="margin-left:auto">After question ${live.q+1} of ${N}</span></div>
+<div class="rows">${s.slice(0,8).map((r,k)=>{const mv=live.q>0&&prev[r.id]!=null?prev[r.id]-k:0;return `<div class="row" style="animation-delay:${k*.08}s"><span class="fill" style="width:${r.s/mx*100}%"></span><span class="r">${k+1}</span><span class="nm">${esc(r.name)}${r.st>1?`<span class="st">${r.st} in a row</span>`:''}</span><span class="mv ${mv>0?'up':mv<0?'dn':''}">${mv>0?'▲ '+mv:mv<0?'▼ '+(-mv):''}</span><span class="pt">${r.s.toLocaleString('en')}<small>${r.last?'+'+r.last:'+0'}</small></span></div>`}).join('')||'<p class="note">No answers yet.</p>'}</div>
+<div class="foot"><button class="big" data-a="primary">${live.q+1<N?'Next question':'Final results'}</button></div>`;
+}
+function vEnd(){
+const s=scores(),ord=[1,0,2],h=[160,230,120],c=['var(--go)','var(--te)','var(--be)'];
+return top(sndBtn()+`<button class="ghost" data-a="home">Exit</button>`)+`<h2 style="text-align:center">And the winner is…</h2>
+${s.length?`<div class="podium">${ord.map(k=>s[k]?`<div class="pod p${k+1}"><div class="nm">${esc(s[k].name)}</div><div class="pt">${s[k].s.toLocaleString('en')} pts</div><div class="blk" style="height:${h[k]}px;background:${c[k]};color:${k===0?'#1a1200':'#fff'}">${k+1}</div></div>`:'<div></div>').join('')}</div>
+<div class="rows" style="max-width:780px;width:100%;margin:0 auto">${s.slice(3,8).map((r,k)=>`<div class="row" style="animation-delay:${4.6+k*.08}s;grid-template-columns:44px minmax(0,1fr) auto"><span class="r">${k+4}</span><span class="nm">${esc(r.name)}</span><span class="pt">${r.s.toLocaleString('en')}</span></div>`).join('')}</div>`:'<p class="lead" style="margin:auto;text-align:center">That\'s the whole classification stage, from purpose to consequences.</p>'}
+<div class="foot"><button class="ghost" data-a="new">New game</button><button class="big" data-a="primary">Class report</button></div>`;
+}
+function vReport(){
+const ps=cur(),n=ps.length,acc=Q.map((x,i)=>n?ps.filter(p=>p.ans&&p.ans[i]&&p.ans[i].c===x.a).length/n:0);
+const rows=TOP.map((nm,k)=>{const qs=Q.map((x,i)=>i).filter(i=>Q[i].t===k),p=n?Math.round(qs.reduce((a,i)=>a+acc[i],0)/qs.length*100):Math.round(qs.length/N*100);
+return `<div class="tr"><div class="tn">${nm}${k<4?'<span class="brief">Brief</span>':''}<small>${qs.length} question${qs.length>1?'s':''}</small></div><div class="tb"><i style="width:${p}%;background:${!n||p>=70?'var(--te)':p>=45?'var(--go)':'var(--or)'};animation-delay:${k*.15}s"></i></div><div class="tp">${n?p+'%':qs.length}</div></div>`}).join('');
+let facts='';
+if(n){const ord=Q.map((x,i)=>i).sort((a,b)=>acc[a]-acc[b]),hard=ord[0],easy=ord[N-1];let fast=null;
+ps.forEach(p=>Q.forEach((x,i)=>{const a=p.ans&&p.ans[i];if(a&&a.c===x.a&&(!fast||a.ms<fast.ms))fast={ms:a.ms,name:p.name,i}}));
+facts=`<div class="facts"><div class="fact"><b>Toughest question · ${Math.round(acc[hard]*100)}% right</b>${esc(Q[hard].q)}</div><div class="fact"><b>Best answered · ${Math.round(acc[easy]*100)}% right</b>${esc(Q[easy].q)}</div>${fast?`<div class="fact"><b>Fastest correct answer</b>${esc(fast.name)}: ${(fast.ms/1000).toFixed(1)} s on question ${fast.i+1}</div>`:''}</div>`}
+return top(sndBtn()+`<button class="ghost" data-a="home">Exit</button>`)+`<div><h2>${n?'What the class learned':'What the quiz covered'}</h2><p class="lead">${n?`Share of the ${n} players answering correctly, by part of the Group 3 brief.`:'Questions per part of the Group 3 brief.'}</p></div>
+<div class="rep">${rows}</div>${facts}
+<div class="foot"><button class="ghost" data-a="pod">Back to podium</button><button class="big" data-a="new">New game</button></div>`;
+}
+function vPlayer(){
+const s=scores(),rk=s.findIndex(r=>r.id===me),r=s[rk],hd=top(`<span class="pill">${esc(name)}</span><span class="pill">${(r?r.s:0).toLocaleString('en')} pts</span>`);
+if(!live||live.phase==='lobby')return hd+`<div class="pbig" style="background:var(--panel)"><div>${shape(2)}<h2>You're in, ${esc(name)}!</h2><p>See your name on the big screen? The quiz starts soon.</p></div></div>`;
+const i=live.q,x=Q[i],my=mine(),a=my&&my.ans&&my.ans[i],chosen=pick!==null?pick:a?a.c:null;
+if(live.phase==='question'){
+if(inIntro())return hd+`<div class="pbig" style="background:var(--panel)"><div><span class="tag">${TOP[x.t]}</span><h2>Question ${i+1}</h2><p>Read it on the big screen. Get ready…</p></div></div>`;
+if(chosen!==null)return hd+`<div class="pbig" style="background:${COL[chosen]};color:${chosen===2?'#1a1200':'#fff'}"><div>${shape(chosen)}<h2>Locked in</h2><p>Waiting for the reveal…</p></div></div>`;
+return hd+`<div class="bar"><i id="bar" style="width:100%"></i></div><h2 style="font-size:20px">${i+1}. ${esc(x.q)}</h2>
+<div class="opts enter">${x.o.map((o,j)=>`<button class="opt ${j===2?'c2':''}" style="background:${COL[j]}" data-pick="${j}">${shape(j)}<span>${esc(o)}</span></button>`).join('')}</div>`;
+}
+if(live.phase==='end')return hd+`<div class="pbig" style="background:var(--panel)"><div><span class="pts" style="color:var(--go)">#${rk+1}</span><h2>of ${s.length}</h2><p>${(r?r.s:0).toLocaleString('en')} points. Thanks for playing!</p></div></div>`;
+const ok=a&&a.c===x.a&&r&&r.last>0;
+return hd+`<div class="pbig ${ok?'good':'badb'}"><div>${ok?`<span class="pts">+${r.last}</span><h2>Correct!</h2>`:`<h2>${a?'Not this time':'Time\'s up'}</h2>`}
+<p><b>${esc(x.o[x.a])}</b><br>${esc(x.w[x.a])}</p><p>You're <b>#${rk+1}</b> of ${s.length}${r&&r.st>1?` · ${r.st} in a row`:''}</p></div></div>`;
+}
+
+/* ---------- render: full redraw on a new screen, patch otherwise ---------- */
+function keyOf(){
+if(view==='player')return 'p'+(live?live.gid+live.phase+live.q:'')+inIntro()+pick+(live&&mine()?.ans?.[live.q]?1:0)+scores().map(r=>r.id+r.s).join();
+if(view==='host'&&live)return 'h'+live.gid+live.phase+live.q+(inIntro()?'i':'')+endTab+(live.phase==='reveal'?cntOf(live.q).join():'');
+return 'home'+status+(live?live.phase+live.gid+(live.hostId===me):'');
+}
+function patch(){
+const box=document.getElementById('chips');
+if(box){const ps=cur();ps.forEach(p=>{if(![...box.children].some(c=>c.dataset.id===p.id)){const s=document.createElement('span');s.className='chip';s.dataset.id=p.id;s.textContent=p.name;box.insertBefore(s,document.getElementById('empty'));sfx.pop()}});
+document.getElementById('pc').textContent=ps.length;document.getElementById('pl').textContent=(ps.length===1?'player':'players')+' in';document.getElementById('empty').hidden=ps.length>0}
+const an=document.getElementById('ans');
+if(an&&live){const k=answered(live.q);an.textContent=k+' / '+cur().length+' answered';if(k>lastAns)sfx.blip();lastAns=k}
+}
+function sound(k){
+if(view!=='host'||!live)return;const p=live.phase;
+if(p==='lobby'||p==='board')music(LOBBY);
+else if(p==='question'){if(inIntro()){music(null);sfx.intro()}else music(QUEST)}
+else if(p==='reveal'){if(!k.startsWith(sound.last||'~')){music(null);sfx.reveal()}}
+else if(p==='end'&&endTab==='podium'&&sound.last!==live.gid+'end'){music(null);sfx.podium();if(cur().length)setTimeout(confetti,4100);setTimeout(()=>{if(live&&live.phase==='end')music(LOBBY)},7000)}
+sound.last=p==='end'?live.gid+'end':'h'+live.gid+p+live.q;
+}
+function render(){
+const k=keyOf();if(k===lastKey){patch();return}
+const nk=document.getElementById('nick');if(nk)draft=nk.value;
+lastKey=k;let h;
+if(view==='host'&&live){h=live.phase==='end'?(endTab==='report'?vReport():vEnd()):{lobby:vLobby,question:vHostQ,reveal:vReveal,board:vBoard}[live.phase]()}
+else if(view==='player')h=vPlayer();
+else{view='home';h=vHome()}
+app.innerHTML=h;sound(k);
+}
+app.addEventListener('click',e=>{
+const p=e.target.closest('[data-pick]');if(p)return answer(+p.dataset.pick);
+const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='host'){ainit();if(live&&live.hostId===me&&live.phase!=='end'&&db){view='host';lastKey='';render()}else host.new()}
+else if(a==='home'){view='home';music(null);render()}
+else if(a==='start'){ainit();host.start()}else if(a==='reveal')host.reveal();else if(a==='primary'){ainit();primary()}
+else if(a==='new')host.new();else if(a==='pod'){endTab='podium';sound.last='';render()}
+else if(a==='snd')setSound(!(A.on&&A.c));
+else if(a==='fs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Full screen not available here'))}catch(x){toast('Full screen not available here')}}
+});
+app.addEventListener('submit',e=>{e.preventDefault();join(document.getElementById('nick').value)});
+document.addEventListener('keydown',e=>{if(view!=='host'||e.target.closest('input'))return;if([' ','Enter','ArrowRight'].includes(e.key)){e.preventDefault();ainit();primary()}else if(e.key==='m')setSound(!(A.on&&A.c))});
+
+try{name=localStorage.getItem('fq-name')||''}catch(e){}
+render();
+(function boot(){
+const cfg=window.FB_CONFIG;
+if(!cfg||!window.firebase){status='offline';return render()}
+let fdb;try{firebase.initializeApp(cfg);fdb=firebase.database()}catch(e){status='offline';return render()}
+const P=p=>fdb.ref('quiz/'+p);
+db={doc:p=>({set:o=>P(p).set(o),update:o=>P(p).update(o)}),clear:p=>P(p).remove().catch(()=>{})};
+try{me=localStorage.getItem('fq-id')}catch(e){}
+if(!me){me='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem('fq-id',me)}catch(e){}}
+const tm=setTimeout(()=>{if(status==='connecting'){status='offline';render()}},12000);
+P('live').on('value',s=>{clearTimeout(tm);status='live';live=s.val();onLive()},()=>{clearTimeout(tm);status='offline';render()});
+P('players').on('value',s=>{const v=s.val()||{};players=Object.keys(v).map(k=>({id:k,...v[k]}));if(live&&live.gid&&view==='player'&&name&&!v[me]&&joinedGid===live.gid){joinedGid='';join(name)}render()},()=>{});
+})();
+}
+</script>
+</body></html>
