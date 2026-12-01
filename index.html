@@ -157,8 +157,8 @@ const Q=[
 {c:"The administrator also wants the trucks back in the estate, not just a culpable ruling.",q:"Which other tool from the proceeding fits best?",o:["Directors' liability for later debts under the Companies Act (art. 367 LSC)","Asking the restructuring expert to cancel the sale","Clawback: rescinding acts detrimental to the estate done in the 2 years before filing","Ranking the brother-in-law's claims as privileged"],a:2,w:["That rule (Lesson XI) is about directors who ignore a dissolution cause. It doesn't bring assets back.","The restructuring expert belongs to pre-insolvency, facilitates and reports, and has no power to undo sales.","Clawback rescinds acts that harmed the estate in the 2 years before filing. Selling the trucks far below their value is a prejudice the administrator can prove.","Claim ranking decides the order of payment, not whether assets come back. And nothing here would make his claims privileged."],k:"Classification punishes conduct; <b>clawback recovers the assets</b>. They can run side by side."}
 ];
 const TOP=["Purpose of classification","Fortuitous vs culpable","The general test","Conclusive grounds vs presumptions","Consequences & remedies"];
-[0,1,2,2,1,3,3,3,3,2,4,4,4].forEach((t,i)=>Q[i].t=t);
-const N=Q.length, DUR=i=>Q[i].c?28:22, INTRO=4000;
+[0,1,2,2,1,3,3,3,3,2,4,4,4].forEach((t,i)=>Q[i].t=t);{const K=[0,1,3,5,6,7,10].map(i=>Q[i]);Q.length=0;K.forEach(x=>Q.push(x));}
+const N=Q.length, DUR=i=>Q[i].c?25:20, INTRO=4000;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SH=['<path d="M12 3 22.5 21h-21z"/>','<path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/>','<circle cx="12" cy="12" r="10.5"/>','<rect x="2" y="2" width="20" height="20" rx="2"/>'];
 const shape=i=>`<svg class="sh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SH[i]}</svg>`;
